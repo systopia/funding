@@ -23,10 +23,10 @@ msgstr "Förderfall"
 #: managed/OptionValueCgExtendsFundingProgram.mgd.php
 #: managed/SavedSearch_Clearings.mgd.php
 #: managed/SavedSearch_Drawdowns_by_Recipient_and_Funding_Program.mgd.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
 #: managed/SavedSearch_FundingDrawdownsAll.mgd.php
 #: managed/SavedSearch_Funding_Tasks_Pending.mgd.php
 #: managed/SavedSearch_MyFundingTasks.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 #: managed/SavedSearch_funding_case_application_processes.mgd.php
 #: managed/SavedSearch_funding_cases.mgd.php
 #: managed/SavedSearch_funding_form_translation.mgd.php
@@ -138,8 +138,8 @@ msgstr "Kein passender Antrag oder fehlende Berechtigung."
 #: ang/crmFundingHiH/hihApplicationEditor.template.html
 #: ang/crmFundingIJB/ijbApplicationEditor.template.html
 #: ang/crmFundingSammelantragKurs/sammelantragKursApplicationEditor.template.html
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 #: managed/SavedSearch_funding_application_processes.mgd.php
 #: schema/ApplicationProcess.entityType.php
 #: schema/ApplicationSnapshot.entityType.php
@@ -396,7 +396,7 @@ msgstr ""
 
 #: Civi/Funding/Api4/Action/FundingCaseInfo/GetFieldsAction.php
 #: Civi/Funding/ApplicationProcess/Api4/ActionHandler/RemoteGetFieldsActionHandler.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 msgid "Funding Case Identifier"
 msgstr "Förderfallnummer"
 
@@ -435,7 +435,7 @@ msgstr "Förderfalländerungsdatum"
 #: ang/crmFunding/case/fundingCase.template.html
 #: ang/crmFunding/fundingAmountApprovedChangeRequest/fundingAmountApprovedChangeRequestSearchTasksMenu.decorator.js
 #: managed/SavedSearch_Drawdowns_by_Recipient_and_Funding_Program.mgd.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 #: managed/SavedSearch_funding_cases.mgd.php
 #: managed/SavedSearch_funding_program_controlling.mgd.php
 #: schema/FundingAmountApprovedChangeRequest.entityType.php
@@ -455,10 +455,10 @@ msgstr "Bewilligter Betrag"
 #: ang/crmFundingSammelantragKurs/sammelantragKursApplicationEditor.template.html
 #: managed/SavedSearch_Clearings.mgd.php
 #: managed/SavedSearch_Drawdowns_by_Recipient_and_Funding_Program.mgd.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
 #: managed/SavedSearch_FundingDrawdownsAll.mgd.php
 #: managed/SavedSearch_Funding_Tasks_Pending.mgd.php
 #: managed/SavedSearch_MyFundingTasks.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 #: managed/SavedSearch_funding_case_application_processes.mgd.php
 #: managed/SavedSearch_funding_cases.mgd.php schema/FundingCase.entityType.php
 msgid "Recipient"
@@ -514,9 +514,9 @@ msgstr "Kurzbeschreibung"
 #: ang/crmFundingSammelantragKurs/sammelantragKursApplicationEditor.template.html
 #: managed/SavedSearchFundingDrawdowns.mgd.php
 #: managed/SavedSearch_Clearings.mgd.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
 #: managed/SavedSearch_FundingDrawdownsAll.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 #: managed/SavedSearch_funding_application_processes.mgd.php
 #: managed/SavedSearch_funding_case_application_processes.mgd.php
 #: managed/SavedSearch_funding_cases.mgd.php
@@ -539,9 +539,9 @@ msgstr "Status"
 #: ang/crmFundingSammelantragKurs/sammelantragKursApplicationEditor.template.html
 #: managed/SavedSearchFundingDrawdowns.mgd.php
 #: managed/SavedSearch_Clearings.mgd.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
 #: managed/SavedSearch_FundingDrawdownsAll.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 #: managed/SavedSearch_funding_case_application_processes.mgd.php
 #: managed/SavedSearch_funding_cases.mgd.php
 #: schema/ApplicationProcess.entityType.php
@@ -674,8 +674,8 @@ msgstr ""
 
 #: Civi/Funding/Api4/Action/FundingDrawdown/GetFieldsAction.php
 #: Civi/Funding/Api4/Action/FundingPayoutProcess/GetFieldsAction.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 msgid "Amount Accepted"
 msgstr "Akzeptierter Betrag"
 
@@ -743,8 +743,8 @@ msgstr "Aufgabenberechtigungen ignorieren"
 
 #: Civi/Funding/Api4/Action/FundingTransferContract/GetFieldsAction.php
 #: Civi/Funding/ApplicationProcess/Api4/ActionHandler/RemoteGetFieldsActionHandler.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 msgid "Creation Contact"
 msgstr "Erstellerkontakt"
 
@@ -1032,9 +1032,9 @@ msgstr "Annehmen"
 #: ang/crmFunding/fundingAmountApprovedChangeRequest/fundingAmountApprovedChangeRequestSearchTasksMenu.decorator.js
 #: ang/crmFundingHiH/hihApplicationSidebar.template.html
 #: managed/SavedSearchFundingDrawdowns.mgd.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
 #: managed/SavedSearch_FundingDrawdownsAll.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 msgid "Reject"
 msgstr "Ablehnen"
 
@@ -1661,8 +1661,8 @@ msgstr "Fachlich genehmigen"
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/case/fundingCase.template.html
 #: ang/crmFunding/fundingAmountApprovedChangeRequest/fundingAmountApprovedChangeRequestSearchTasksMenu.decorator.js
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 msgid "Approve"
 msgstr "Bewilligen"
 
@@ -2093,7 +2093,7 @@ msgstr "Mittelabrufe"
 
 #: ang/afsearchFundingAmountApprovedChangeRequests.aff.php
 #: managed/NavigationFunding.mgd.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 #: schema/FundingAmountApprovedChangeRequest.entityType.php
 msgid "Funding Amount Approved Change Requests"
 msgstr "Mehr-/Minderbedarfsmeldungen"
@@ -2229,8 +2229,8 @@ msgstr "Schließen"
 
 #: ang/crmFunding/application/applicationSubmitModal.template.html
 #: ang/crmFunding/clearing/clearingSubmitModal.template.html
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 #: schema/FundingAmountApprovedChangeRequest.entityType.php
 msgid "Comment"
 msgstr "Kommentar"
@@ -2740,9 +2740,9 @@ msgstr "Fortfahren"
 #: ang/crmFunding/jsonForms/jfControlArray.template.html
 #: managed/SavedSearchFundingDrawdowns.mgd.php
 #: managed/SavedSearch_Clearings.mgd.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
 #: managed/SavedSearch_FundingDrawdownsAll.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 #: managed/SavedSearch_funding_application_processes.mgd.php
 #: managed/SavedSearch_funding_case_application_processes.mgd.php
 #: managed/SavedSearch_funding_cases.mgd.php
@@ -3192,15 +3192,6 @@ msgstr "Akzeptierte Mittelabrufe"
 msgid "Open Drawdowns"
 msgstr "Offene Mittelabrufe"
 
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
-msgid "Funding Amount Approved Change Requests Table"
-msgstr ""
-
-#: managed/SavedSearch_FundingAmountApprovedChangeRequest.mgd.php
-#: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
-msgid "Approve Partial"
-msgstr "Mit Änderungen annehmen"
-
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
 msgid "Funding Amount Approved Change Requests (Case)"
 msgstr ""
@@ -3217,6 +3208,11 @@ msgstr "Datum der Entscheidung"
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
 msgid "Decision Contact"
 msgstr "Entscheider*in"
+
+#: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
+msgid "Approve Partial"
+msgstr "Mit Änderungen annehmen"
 
 #: managed/SavedSearch_FundingDrawdownsAll.mgd.php
 msgid "Open Case"
@@ -3249,6 +3245,10 @@ msgstr "Fall öffnen"
 #: managed/SavedSearch_MyFundingTasks.mgd.php
 msgid "My Funding Tasks"
 msgstr "Meine Förderverwaltungsaufgaben"
+
+#: managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
+msgid "Funding Amount Approved Change Requests Table"
+msgstr ""
 
 #: managed/SavedSearch_funding_case_application_processes.mgd.php
 msgid "Funding Case Applications"
