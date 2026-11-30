@@ -174,7 +174,7 @@ return [
                 [
                   'entity' => 'FundingAmountApprovedChangeRequest',
                   'task' => 'reject',
-                  'icon' => 'fa-save',
+                  'icon' => 'fa-thumbs-down',
                   'text' => E::ts('Reject'),
                   'style' => 'danger',
                   'path' => '',
