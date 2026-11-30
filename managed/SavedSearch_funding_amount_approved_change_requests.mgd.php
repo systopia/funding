@@ -1,15 +1,12 @@
 <?php
-
-declare(strict_types = 1);
-
 use CRM_Funding_ExtensionUtil as E;
 
 return [
   [
     'name' => 'SavedSearch_funding_amount_approved_change_requests',
     'entity' => 'SavedSearch',
-    'cleanup' => 'always',
-    'update' => 'always',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
     'params' => [
       'version' => 4,
       'values' => [
@@ -41,36 +38,25 @@ return [
           'join' => [
             [
               'FundingCase AS FundingAmountApprovedChangeRequest_FundingCase_funding_case_id_01',
-              'LEFT',
+              'INNER',
               [
                 'funding_case_id',
                 '=',
                 'FundingAmountApprovedChangeRequest_FundingCase_funding_case_id_01.id',
               ],
             ],
-            [
-              'FundingApplicationProcess AS FundingAmountApprovedChangeRequest_FundingCase_funding_case_id_01_FundingCase_FundingApplicationProcess_funding_case_id_01',
-              'LEFT',
-              [
-                'FundingAmountApprovedChangeRequest_FundingCase_funding_case_id_01.id',
-                '=',
-                'FundingAmountApprovedChangeRequest_FundingCase_funding_case_id_01_FundingCase_FundingApplicationProcess_funding_case_id_01.funding_case_id',
-              ],
-            ],
           ],
           'having' => [],
         ],
       ],
-      'match' => [
-        'name',
-      ],
+      'match' => ['name'],
     ],
   ],
   [
-    'name' => 'SearchDisplay_funding_amount_approved_change_requests.table',
+    'name' => 'SavedSearch_funding_amount_approved_change_requests_SearchDisplay_table',
     'entity' => 'SearchDisplay',
-    'cleanup' => 'always',
-    'update' => 'always',
+    'cleanup' => 'unused',
+    'update' => 'unmodified',
     'params' => [
       'version' => 4,
       'values' => [
@@ -203,17 +189,10 @@ return [
               'type' => 'buttons',
               'alignment' => 'text-right',
               'label' => E::ts('Actions'),
-            ]
+            ],
           ],
-          'actions' => [
-            'approve',
-            'approvePartial',
-            'reject',
-          ],
-          'classes' => [
-            'table',
-            'table-striped',
-          ],
+          'actions' => ['approve', 'approvePartial', 'reject'],
+          'classes' => ['table', 'table-striped'],
           'actions_display_mode' => 'menu',
         ],
       ],
