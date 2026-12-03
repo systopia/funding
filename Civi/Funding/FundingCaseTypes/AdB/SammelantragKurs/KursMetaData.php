@@ -205,4 +205,11 @@ final class KursMetaData extends AbstractFundingCaseTypeMetaData {
     ];
   }
 
+  /**
+   * @inheritDoc
+   */
+  public function isGeneralClearingAdmitAllowed(): bool {
+    return TRUE;
+  }
+
 }

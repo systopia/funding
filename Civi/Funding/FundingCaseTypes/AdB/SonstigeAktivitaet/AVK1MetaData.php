@@ -151,4 +151,11 @@ final class AVK1MetaData extends AbstractFundingCaseTypeMetaData {
     ];
   }
 
+  /**
+   * @inheritDoc
+   */
+  public function isGeneralClearingAdmitAllowed(): bool {
+    return TRUE;
+  }
+
 }
