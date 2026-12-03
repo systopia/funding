@@ -23,9 +23,7 @@ use Civi\Api4\ContactType;
 
 final class ContactTypeFixture {
 
-  public const CONTACT_TYPE_INDIVIDUAL_ID = 1;
-
-  public const CONTACT_TYPE_ORGANIZATION_ID = 3;
+  private static int $count = 0;
 
   /**
    * @param array<string, scalar> $values
@@ -38,9 +36,9 @@ final class ContactTypeFixture {
   public static function addFixture(array $values = []): array {
     return ContactType::create(FALSE)
       ->setValues($values + [
-        'name' => 'TestContactType',
+        'name' => 'TestContactType' . ++self::$count,
         'label' => 'test contact type',
-        'parent_id' => self::CONTACT_TYPE_ORGANIZATION_ID,
+        'parent_id:name' => 'Organization',
       ])->execute()->first();
   }
 
@@ -52,7 +50,7 @@ final class ContactTypeFixture {
   public static function addIndividualFixture(string $name = 'TestIndividualContactType',
     string $label = 'test individual contact type'
   ): array {
-    return self::addFixture(['name' => $name, 'label' => $label, 'parent_id' => self::CONTACT_TYPE_INDIVIDUAL_ID]);
+    return self::addFixture(['name' => $name, 'label' => $label, 'parent_id:name' => 'Individual']);
   }
 
   /**
@@ -63,7 +61,7 @@ final class ContactTypeFixture {
   public static function addOrganizationFixture(string $name = 'TestOrganizationContactType',
     string $label = 'test organization contact type'
   ): array {
-    return self::addFixture(['name' => $name, 'label' => $label, 'parent_id' => self::CONTACT_TYPE_ORGANIZATION_ID]);
+    return self::addFixture(['name' => $name, 'label' => $label, 'parent_id:name' => 'Organization']);
   }
 
 }

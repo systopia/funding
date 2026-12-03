@@ -353,11 +353,20 @@ final class FundingCasePermissionsCacheClearSubscriberTest extends AbstractFundi
     FundingCasePermissionsCacheFixture::add($fundingCase->getId(), $contact3['id'], FALSE, ['test']);
 
     // Adding a relationship should clear cache.
+    $relationshipTypeId1 = \Civi\Api4\RelationshipType::create(FALSE)
+      ->setValues([
+        'name_a_b' => 'test1_a_b',
+        'label_a_b' => 'Test1 A B',
+        'name_b_a' => 'test1_b_a',
+        'label_b_a' => 'Test1 B A',
+      ])
+      ->execute()
+      ->single()['id'];
     $relationship = Relationship::create(FALSE)
       ->setValues([
         'contact_id_a' => $contact1['id'],
         'contact_id_b' => $contact2['id'],
-        'relationship_type_id' => 1,
+        'relationship_type_id' => $relationshipTypeId1,
       ])->execute()->first();
 
     $permissionsCacheResult = FundingCasePermissionsCache::get(FALSE)->execute();
@@ -390,8 +399,17 @@ final class FundingCasePermissionsCacheClearSubscriberTest extends AbstractFundi
       ->execute();
 
     // Changing relationship type should clear cache.
+    $relationshipTypeId2 = \Civi\Api4\RelationshipType::create(FALSE)
+      ->setValues([
+        'name_a_b' => 'test2_a_b',
+        'label_a_b' => 'Test2 A B',
+        'name_b_a' => 'test2_b_a',
+        'label_b_a' => 'Test2 B A',
+      ])
+      ->execute()
+      ->single()['id'];
     Relationship::update(FALSE)
-      ->addValue('relationship_type_id', 2)
+      ->addValue('relationship_type_id', $relationshipTypeId2)
       ->addWhere('id', '=', $relationship['id'])
       ->execute();
 
