@@ -180,19 +180,19 @@ final class KursMetaData extends AbstractFundingCaseTypeMetaData {
       ]),
       'oeffentlicheMittel/europa' => new ResourcesItemType([
         'name' => 'oeffentlicheMittel/europa',
-        'label' => 'Öffentliche Mittel',
+        'label' => 'Öffentliche Mittel Europa',
         'clearable' => TRUE,
         'paymentPartyLabel' => 'Fördernde Stelle',
       ]),
       'oeffentlicheMittel/bundeslaender' => new ResourcesItemType([
         'name' => 'oeffentlicheMittel/bundeslaender',
-        'label' => 'Öffentliche Mittel',
+        'label' => 'Öffentliche Mittel Bundesländer',
         'clearable' => TRUE,
         'paymentPartyLabel' => 'Fördernde Stelle',
       ]),
       'oeffentlicheMittel/staedteUndKreise' => new ResourcesItemType([
         'name' => 'oeffentlicheMittel/staedteUndKreise',
-        'label' => 'Öffentliche Mittel',
+        'label' => 'Öffentliche Mittel Städte und Kreise',
         'clearable' => TRUE,
         'paymentPartyLabel' => 'Fördernde Stelle',
       ]),
