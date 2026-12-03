@@ -49,10 +49,16 @@ abstract class AbstractFundingCaseTypeMetaData implements FundingCaseTypeMetaDat
     return FALSE;
   }
 
+  /**
+   * @inheritDoc
+   */
   public function isGeneralClearingAdmitAllowed(): bool {
     return FALSE;
   }
 
+  /**
+   * @inheritDoc
+   */
   public function isFinalDrawdownAcceptedByDefault(): bool {
     return TRUE;
   }

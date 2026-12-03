@@ -198,4 +198,11 @@ EOD,
     ];
   }
 
+  /**
+   * @inheritDoc
+   */
+  public function isGeneralClearingAdmitAllowed(): bool {
+    return TRUE;
+  }
+
 }
