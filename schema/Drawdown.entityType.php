@@ -53,12 +53,6 @@ return [
       'input_type' => 'EntityRef',
       'required' => TRUE,
       'description' => E::ts('FK to FundingPayoutProcess'),
-      'pseudoconstant' => [
-        'table' => 'civicrm_funding_payout_process',
-        'key_column' => 'id',
-        'label_column' => 'id',
-        'prefetch' => FALSE,
-      ],
       'entity_reference' => [
         'entity' => 'FundingPayoutProcess',
         'key' => 'id',

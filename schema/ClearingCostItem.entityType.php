@@ -46,12 +46,6 @@ return [
       'input_type' => 'EntityRef',
       'required' => TRUE,
       'description' => E::ts('FK to FundingClearingProcess'),
-      'pseudoconstant' => [
-        'table' => 'civicrm_funding_clearing_process',
-        'key_column' => 'id',
-        'label_column' => 'id',
-        'prefetch' => FALSE,
-      ],
       'entity_reference' => [
         'entity' => 'FundingClearingProcess',
         'key' => 'id',
@@ -64,12 +58,6 @@ return [
       'input_type' => 'EntityRef',
       'required' => TRUE,
       'description' => E::ts('FK to FundingApplicationCostItem'),
-      'pseudoconstant' => [
-        'table' => 'civicrm_funding_app_cost_item',
-        'key_column' => 'id',
-        'label_column' => 'identifier',
-        'prefetch' => FALSE,
-      ],
       'entity_reference' => [
         'entity' => 'FundingApplicationCostItem',
         'key' => 'id',
