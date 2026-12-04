@@ -44,7 +44,7 @@ The action **Manage templates** allows you to upload the following templates:
 
 * **Transfer Contract Template**: Used to create the transfer contract when a funding case is approved. The transfer contract is created again if the amount approved changes. Required.
 * **Payment Instruction Template**: Used to create the payment instruction when a drawdown is accepted. Required.
-* **Payback Claim Template**: Used instead of the payment instruction when an accepted drawdown has a negative amount, e.g. if a clearing results in a reclaim of funds. Required if paybacks can occur.
+* **Payback Claim Template**: Used instead of the payment instruction when an accepted drawdown has a negative amount, e.g. if a clearing results in a reclaim of funds. Required if payback occurs.
 * **Drawdown Submit Confirmation Template**: Used to create a confirmation document for applicants when a drawdown is submitted. Optional.
 
 If a required template is missing, the corresponding action fails with an error.
