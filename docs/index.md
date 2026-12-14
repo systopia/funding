@@ -14,7 +14,7 @@ The web portal is a Drupal website, which allows organizations to enhance it wit
 
 ## Adapt the funding framework to your needs
 
-The funding framework has a modular structure. Additional to the existing configuration options within CiviCRM, the code provides many possibilities for developers to adapt it to a different funding workflow. This documentation currently doesn't mention all of these possibilities.
+The funding framework has a modular structure. Additional to the existing configuration options within CiviCRM, the code provides many possibilities for developers to adapt it to a different funding workflow. This documentation currently doesn't mention all of these possibilities. What is defined per funding case type is described in [Framework and Funding Case Types](usage/usage.md#framework-and-funding-case-types).
 
 The current implementation mainly reflects the workflow of _Arbeit und Leben_. This German organization pioneered the development of this extension framework, with substancial funding from Deutsche Stiftung Engagement und Ehrenamt and the German Federal Ministry for Family and Youth Affairs. In some places, you will need to adapt it to your own needs, or ask us for assistance. For example, the current application forms are in German and reflect very specific administrative processes. A form editor is planned, but not yet available at this moment.
 
