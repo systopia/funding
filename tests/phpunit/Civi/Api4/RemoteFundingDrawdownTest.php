@@ -118,7 +118,7 @@ final class RemoteFundingDrawdownTest extends AbstractRemoteFundingHeadlessTestC
   }
 
   public function testGetFields(): void {
-    static::assertCount(18, RemoteFundingDrawdown::getFields()->execute());
+    static::assertCount(16, RemoteFundingDrawdown::getFields()->execute());
   }
 
   private function createFundingCase(): FundingCaseEntity {
