@@ -32,6 +32,7 @@ return [
     'title_plural' => E::ts('Application Resources Items'),
     'description' => '',
     'log' => TRUE,
+    'label_field' => 'identifier',
   ],
   'getIndices' => fn() => [
     'index_identifier_application_process_id' => [
@@ -58,12 +59,6 @@ return [
       'input_type' => 'EntityRef',
       'required' => TRUE,
       'description' => E::ts('FK to FundingApplicationProcess'),
-      'pseudoconstant' => [
-        'table' => 'civicrm_funding_application_process',
-        'key_column' => 'id',
-        'label_column' => 'title',
-        'prefetch' => FALSE,
-      ],
       'entity_reference' => [
         'entity' => 'FundingApplicationProcess',
         'key' => 'id',

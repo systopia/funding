@@ -47,12 +47,6 @@ return [
       'input_type' => 'EntityRef',
       'required' => TRUE,
       'description' => E::ts('FK to FundingApplicationProcess'),
-      'pseudoconstant' => [
-        'table' => 'civicrm_funding_application_process',
-        'key_column' => 'id',
-        'label_column' => 'title',
-        'prefetch' => FALSE,
-      ],
       'entity_reference' => [
         'entity' => 'FundingApplicationProcess',
         'key' => 'id',

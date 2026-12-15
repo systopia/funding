@@ -46,12 +46,6 @@ return [
       'input_type' => 'EntityRef',
       'required' => TRUE,
       'description' => E::ts('FK to FundingProgram'),
-      'pseudoconstant' => [
-        'table' => 'civicrm_funding_program',
-        'key_column' => 'id',
-        'label_column' => 'title',
-        'prefetch' => FALSE,
-      ],
       'entity_reference' => [
         'entity' => 'FundingProgram',
         'key' => 'id',
@@ -64,12 +58,6 @@ return [
       'input_type' => 'EntityRef',
       'required' => TRUE,
       'description' => E::ts('FK to FundingProgram'),
-      'pseudoconstant' => [
-        'table' => 'civicrm_funding_program',
-        'key_column' => 'id',
-        'label_column' => 'title',
-        'prefetch' => FALSE,
-      ],
       'entity_reference' => [
         'entity' => 'FundingProgram',
         'key' => 'id',
