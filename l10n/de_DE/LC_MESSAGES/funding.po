@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.9\n"
 
 #: CRM/Funding/BAO/FundingCase.php
 #: managed/CustomGroup_funding_case_task.mgd.php
@@ -964,6 +964,7 @@ msgstr "Gespeichert"
 #: ang/crmFunding/program/fundingNewCasePermissions.html
 #: ang/crmFunding/program/fundingProgramPermissions.html
 #: ang/crmFunding/program/recipientRelations.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 #: ang/crmFundingHiH/hihApplicationSidebar.template.html
 msgid "Save"
 msgstr "Speichern"
@@ -1004,6 +1005,7 @@ msgstr "Rechnerisch ablehnen"
 #: Civi/Funding/ClearingProcess/ClearingActionsDeterminer.php
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 #: ang/crmFundingHiH/hihApplicationSidebar.template.html
 msgid "Add Comment"
 msgstr "Kommentar hinzufügen"
@@ -1012,6 +1014,7 @@ msgstr "Kommentar hinzufügen"
 #: Civi/Funding/FundingCaseType/MetaData/DefaultApplicationProcessActions.php
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 #: ang/crmFundingHiH/hihApplicationSidebar.template.html
 msgid "Request Change"
 msgstr "Änderung verlangen"
@@ -1030,6 +1033,7 @@ msgstr "Annehmen"
 #: ang/crmFunding/case/fundingCase.template.html
 #: ang/crmFunding/drawdown/drawdownSearchTasksMenu.decorator.js
 #: ang/crmFunding/fundingAmountApprovedChangeRequest/fundingAmountApprovedChangeRequestSearchTasksMenu.decorator.js
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 #: ang/crmFundingHiH/hihApplicationSidebar.template.html
 #: managed/SavedSearchFundingDrawdowns.mgd.php
 #: managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php
@@ -1347,6 +1351,7 @@ msgstr "Zu rechnerische Prüfung: %1"
 #: ang/crmFunding/application/application.component.js
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Passed"
 msgstr "Erfolgreich"
 
@@ -1355,6 +1360,7 @@ msgstr "Erfolgreich"
 #: ang/crmFunding/application/application.component.js
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Failed"
 msgstr "Nicht erfolgreich"
 
@@ -1742,11 +1748,13 @@ msgstr "Überarbeitung zurückziehen"
 
 #: Civi/Funding/FundingCaseType/MetaData/ReworkApplicationProcessActions.php
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Approve Rework Request"
 msgstr "Antrag zur Überarbeitung annehmen"
 
 #: Civi/Funding/FundingCaseType/MetaData/ReworkApplicationProcessActions.php
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Reject Rework Request"
 msgstr "Antrag zur Überarbeitung"
 
@@ -1771,6 +1779,7 @@ msgstr "Überarbeitung in Prüfung"
 #: Civi/Funding/FundingCaseTypes/AdB/SammelantragKurs/KursMetaData.php
 #: Civi/Funding/FundingCaseTypes/AuL/SammelantragKurs/KursMetaData.php
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Reopen"
 msgstr "Wieder öffnen"
 
@@ -2176,6 +2185,7 @@ msgstr "Aufgaben (unerledigt)"
 #: ang/crmFunding/program/permissions/fundingProgramContactRelation.directive.js
 #: ang/crmFunding/program/recipientRelations.js
 #: ang/crmFunding/program/recipients/recipientRelation.directive.js
+#: ang/crmFundingDvv/dvvApplicationSidebar.directive.js
 #: ang/crmFundingHiH/hihApplicationSidebar.directive.js
 msgid "funding"
 msgstr "Förderung"
@@ -2209,6 +2219,7 @@ msgstr "Fachliche*r Prüfer*in"
 #: ang/crmFunding/application/applicationSearchTasksMenu.decorator.js
 #: ang/crmFunding/application/defaultApplicationPage.template.html
 #: ang/crmFunding/application/defaultApplicationSidebar.directive.js
+#: ang/crmFundingDvv/dvvApplicationSidebar.directive.js
 #: ang/crmFundingHiH/hihApplicationPage.template.html
 msgid "Application"
 msgstr "Antrag"
@@ -2307,46 +2318,55 @@ msgstr "Verlauf"
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Review"
 msgstr "Prüfung"
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Start Calculative Review"
 msgstr "Rechnerische Prüfung starten"
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Start Content Review"
 msgstr "Fachliche Prüfung starten"
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 #: managed/SavedSearch_funding_application_processes.mgd.php
 #: managed/SavedSearch_funding_case_application_processes.mgd.php
 msgid "Content Review"
 msgstr "Fachliche Prüfung"
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "The aim intended by the funding can be achieved."
 msgstr "Der mit der Zuwendung beabsichtigte Zweck kann erreicht werden."
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 #: managed/SavedSearch_funding_application_processes.mgd.php
 #: managed/SavedSearch_funding_case_application_processes.mgd.php
 msgid "Calculative Review"
 msgstr "Rechnerische Prüfung"
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "The calculation is correct."
 msgstr "Die Kalkulation ist richtig."
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Change Review"
 msgstr "Änderungsprüfung"
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Reject %applicationProcessLabel"
 msgstr "%applicationProcessLabel ablehnen"
 
@@ -2355,17 +2375,20 @@ msgid "Approve %applicationProcessLabel"
 msgstr "%applicationProcessLabel annehmen"
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Approval is possible once the review was successful."
 msgstr "Annahme ist möglich, wenn die Prüfung erfolgreich war."
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 #: ang/crmFundingHiH/hihApplicationSidebar.template.html
 msgid "Reset"
 msgstr "Zurücksetzen"
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Last Internal Comment"
 msgstr "Letzter interner Kommentar"
 
@@ -2380,18 +2403,21 @@ msgstr "Letzter interner Kommentar"
 #: ang/crmFunding/application/history/activities/snapshotCreation.template.html
 #: ang/crmFunding/application/history/activities/statusChange.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Date: %date"
 msgstr "Datum: %date"
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/application/history/activities/comment.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "From: %name"
 msgstr "Von: %name"
 
 #: ang/crmFunding/application/defaultApplicationSidebar.template.html
 #: ang/crmFunding/application/history/activities/comment.template.html
 #: ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Text:"
 msgstr "Text:"
 

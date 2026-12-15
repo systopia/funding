@@ -534,7 +534,7 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
-#: Civi/Funding/ClearingProcess/ClearingActionsDeterminer.php Civi/Funding/FundingCaseType/MetaData/DefaultApplicationProcessActions.php ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/case/fundingCasePermissions.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFunding/program/fundingNewCasePermissions.html ang/crmFunding/program/fundingProgramPermissions.html ang/crmFunding/program/recipientRelations.html ang/crmFundingHiH/hihApplicationSidebar.template.html
+#: Civi/Funding/ClearingProcess/ClearingActionsDeterminer.php Civi/Funding/FundingCaseType/MetaData/DefaultApplicationProcessActions.php ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/case/fundingCasePermissions.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFunding/program/fundingNewCasePermissions.html ang/crmFunding/program/fundingProgramPermissions.html ang/crmFunding/program/recipientRelations.html ang/crmFundingDvv/dvvApplicationSidebar.template.html ang/crmFundingHiH/hihApplicationSidebar.template.html
 msgid "Save"
 msgstr ""
 
@@ -566,11 +566,11 @@ msgstr ""
 msgid "Reject Calculative"
 msgstr ""
 
-#: Civi/Funding/ClearingProcess/ClearingActionsDeterminer.php ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingHiH/hihApplicationSidebar.template.html
+#: Civi/Funding/ClearingProcess/ClearingActionsDeterminer.php ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html ang/crmFundingHiH/hihApplicationSidebar.template.html
 msgid "Add Comment"
 msgstr ""
 
-#: Civi/Funding/ClearingProcess/ClearingActionsDeterminer.php Civi/Funding/FundingCaseType/MetaData/DefaultApplicationProcessActions.php ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingHiH/hihApplicationSidebar.template.html
+#: Civi/Funding/ClearingProcess/ClearingActionsDeterminer.php Civi/Funding/FundingCaseType/MetaData/DefaultApplicationProcessActions.php ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html ang/crmFundingHiH/hihApplicationSidebar.template.html
 msgid "Request Change"
 msgstr ""
 
@@ -578,7 +578,7 @@ msgstr ""
 msgid "Accept"
 msgstr ""
 
-#: Civi/Funding/ClearingProcess/ClearingActionsDeterminer.php Civi/Funding/FundingCaseType/MetaData/DefaultApplicationProcessActions.php Civi/Funding/FundingCaseType/MetaData/ReworkApplicationProcessActions.php ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/case/fundingCase.template.html ang/crmFunding/drawdown/drawdownSearchTasksMenu.decorator.js ang/crmFunding/fundingAmountApprovedChangeRequest/fundingAmountApprovedChangeRequestSearchTasksMenu.decorator.js ang/crmFundingHiH/hihApplicationSidebar.template.html managed/SavedSearchFundingDrawdowns.mgd.php managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php managed/SavedSearch_FundingDrawdownsAll.mgd.php managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
+#: Civi/Funding/ClearingProcess/ClearingActionsDeterminer.php Civi/Funding/FundingCaseType/MetaData/DefaultApplicationProcessActions.php Civi/Funding/FundingCaseType/MetaData/ReworkApplicationProcessActions.php ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/case/fundingCase.template.html ang/crmFunding/drawdown/drawdownSearchTasksMenu.decorator.js ang/crmFunding/fundingAmountApprovedChangeRequest/fundingAmountApprovedChangeRequestSearchTasksMenu.decorator.js ang/crmFundingDvv/dvvApplicationSidebar.template.html ang/crmFundingHiH/hihApplicationSidebar.template.html managed/SavedSearchFundingDrawdowns.mgd.php managed/SavedSearch_FundingAmountApprovedChangeRequestCase.mgd.php managed/SavedSearch_FundingDrawdownsAll.mgd.php managed/SavedSearch_funding_amount_approved_change_requests.mgd.php
 msgid "Reject"
 msgstr ""
 
@@ -826,11 +826,11 @@ msgstr ""
 msgid "To review calculative: %1"
 msgstr ""
 
-#: Civi/Funding/EventSubscriber/ApplicationProcess/ApplicationProcessReviewStatusSubscriber.php Civi/Funding/EventSubscriber/ClearingProcess/ClearingProcessReviewStatusSubscriber.php ang/crmFunding/application/application.component.js ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html
+#: Civi/Funding/EventSubscriber/ApplicationProcess/ApplicationProcessReviewStatusSubscriber.php Civi/Funding/EventSubscriber/ClearingProcess/ClearingProcessReviewStatusSubscriber.php ang/crmFunding/application/application.component.js ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Passed"
 msgstr ""
 
-#: Civi/Funding/EventSubscriber/ApplicationProcess/ApplicationProcessReviewStatusSubscriber.php Civi/Funding/EventSubscriber/ClearingProcess/ClearingProcessReviewStatusSubscriber.php ang/crmFunding/application/application.component.js ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html
+#: Civi/Funding/EventSubscriber/ApplicationProcess/ApplicationProcessReviewStatusSubscriber.php Civi/Funding/EventSubscriber/ClearingProcess/ClearingProcessReviewStatusSubscriber.php ang/crmFunding/application/application.component.js ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Failed"
 msgstr ""
 
@@ -1178,11 +1178,11 @@ msgstr ""
 msgid "Withdraw rework"
 msgstr ""
 
-#: Civi/Funding/FundingCaseType/MetaData/ReworkApplicationProcessActions.php ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: Civi/Funding/FundingCaseType/MetaData/ReworkApplicationProcessActions.php ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Approve Rework Request"
 msgstr ""
 
-#: Civi/Funding/FundingCaseType/MetaData/ReworkApplicationProcessActions.php ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: Civi/Funding/FundingCaseType/MetaData/ReworkApplicationProcessActions.php ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Reject Rework Request"
 msgstr ""
 
@@ -1202,7 +1202,7 @@ msgstr ""
 msgid "Rework in review"
 msgstr ""
 
-#: Civi/Funding/FundingCaseTypes/AdB/SammelantragKurs/KursMetaData.php Civi/Funding/FundingCaseTypes/AuL/SammelantragKurs/KursMetaData.php ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: Civi/Funding/FundingCaseTypes/AdB/SammelantragKurs/KursMetaData.php Civi/Funding/FundingCaseTypes/AuL/SammelantragKurs/KursMetaData.php ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Reopen"
 msgstr ""
 
@@ -1490,7 +1490,7 @@ msgstr ""
 msgid "Tasks (Pending)"
 msgstr ""
 
-#: ang/crmFunding/application/application.component.js ang/crmFunding/application/applicationEditor.directive.js ang/crmFunding/application/applicationReviewer.directive.js ang/crmFunding/application/applicationReviewers.directive.js ang/crmFunding/application/applicationSearchTasksMenu.decorator.js ang/crmFunding/application/applicationSnapshot.factory.js ang/crmFunding/application/applicationSubmitModal.component.js ang/crmFunding/application/defaultApplicationSidebar.directive.js ang/crmFunding/application/history/applicationProcessActivity.directive.js ang/crmFunding/application/history/applicationProcessHistory.directive.js ang/crmFunding/case/fundingCase.js ang/crmFunding/case/fundingCasePermissions.js ang/crmFunding/case/notificationContacts.directive.js ang/crmFunding/case/permissions/fundingCaseContactRelation.directive.js ang/crmFunding/case/recipientContact.directive.js ang/crmFunding/case/searchTask/fundingCaseSearchTaskCreateDrawdown.ctrl.js ang/crmFunding/clearing/clearingEditor.directive.js ang/crmFunding/clearing/clearingReviewer.directive.js ang/crmFunding/clearing/clearingReviewers.directive.js ang/crmFunding/clearing/clearingSearchTasksMenu.decorator.js ang/crmFunding/clearing/clearingSidebar.directive.js ang/crmFunding/clearing/clearingSubmitModal.component.js ang/crmFunding/diff/fundingJsonDiff.directive.js ang/crmFunding/drawdown/drawdownSearchTasksMenu.decorator.js ang/crmFunding/form/editableField.directive.js ang/crmFunding/form/editorTrait.factory.js ang/crmFunding/form/fundingAddRowButton.directive.js ang/crmFunding/form/fundingSelectPermissions.directive.js ang/crmFunding/form/fundingValidationErrors.directive.js ang/crmFunding/fundingAmountApprovedChangeRequest/fundingAmountApprovedChangeRequestSearchTasksMenu.decorator.js ang/crmFunding/fundingDate.filter.js ang/crmFunding/jsonForms/jfControlArray.directive.js ang/crmFunding/jsonForms/jfControlFile.directive.js ang/crmFunding/program/fundingNewCasePermissions.js ang/crmFunding/program/fundingProgramPermissions.js ang/crmFunding/program/newCasePermissions/fundingNewCasePermissions.directive.js ang/crmFunding/program/permissions/fundingProgramContactRelation.directive.js ang/crmFunding/program/recipientRelations.js ang/crmFunding/program/recipients/recipientRelation.directive.js ang/crmFundingHiH/hihApplicationSidebar.directive.js
+#: ang/crmFunding/application/application.component.js ang/crmFunding/application/applicationEditor.directive.js ang/crmFunding/application/applicationReviewer.directive.js ang/crmFunding/application/applicationReviewers.directive.js ang/crmFunding/application/applicationSearchTasksMenu.decorator.js ang/crmFunding/application/applicationSnapshot.factory.js ang/crmFunding/application/applicationSubmitModal.component.js ang/crmFunding/application/defaultApplicationSidebar.directive.js ang/crmFunding/application/history/applicationProcessActivity.directive.js ang/crmFunding/application/history/applicationProcessHistory.directive.js ang/crmFunding/case/fundingCase.js ang/crmFunding/case/fundingCasePermissions.js ang/crmFunding/case/notificationContacts.directive.js ang/crmFunding/case/permissions/fundingCaseContactRelation.directive.js ang/crmFunding/case/recipientContact.directive.js ang/crmFunding/case/searchTask/fundingCaseSearchTaskCreateDrawdown.ctrl.js ang/crmFunding/clearing/clearingEditor.directive.js ang/crmFunding/clearing/clearingReviewer.directive.js ang/crmFunding/clearing/clearingReviewers.directive.js ang/crmFunding/clearing/clearingSearchTasksMenu.decorator.js ang/crmFunding/clearing/clearingSidebar.directive.js ang/crmFunding/clearing/clearingSubmitModal.component.js ang/crmFunding/diff/fundingJsonDiff.directive.js ang/crmFunding/drawdown/drawdownSearchTasksMenu.decorator.js ang/crmFunding/form/editableField.directive.js ang/crmFunding/form/editorTrait.factory.js ang/crmFunding/form/fundingAddRowButton.directive.js ang/crmFunding/form/fundingSelectPermissions.directive.js ang/crmFunding/form/fundingValidationErrors.directive.js ang/crmFunding/fundingAmountApprovedChangeRequest/fundingAmountApprovedChangeRequestSearchTasksMenu.decorator.js ang/crmFunding/fundingDate.filter.js ang/crmFunding/jsonForms/jfControlArray.directive.js ang/crmFunding/jsonForms/jfControlFile.directive.js ang/crmFunding/program/fundingNewCasePermissions.js ang/crmFunding/program/fundingProgramPermissions.js ang/crmFunding/program/newCasePermissions/fundingNewCasePermissions.directive.js ang/crmFunding/program/permissions/fundingProgramContactRelation.directive.js ang/crmFunding/program/recipientRelations.js ang/crmFunding/program/recipients/recipientRelation.directive.js ang/crmFundingDvv/dvvApplicationSidebar.directive.js ang/crmFundingHiH/hihApplicationSidebar.directive.js
 msgid "funding"
 msgstr ""
 
@@ -1514,7 +1514,7 @@ msgstr ""
 msgid "Content Reviewer"
 msgstr ""
 
-#: ang/crmFunding/application/applicationSearchTasksMenu.decorator.js ang/crmFunding/application/defaultApplicationPage.template.html ang/crmFunding/application/defaultApplicationSidebar.directive.js ang/crmFundingHiH/hihApplicationPage.template.html
+#: ang/crmFunding/application/applicationSearchTasksMenu.decorator.js ang/crmFunding/application/defaultApplicationPage.template.html ang/crmFunding/application/defaultApplicationSidebar.directive.js ang/crmFundingDvv/dvvApplicationSidebar.directive.js ang/crmFundingHiH/hihApplicationPage.template.html
 msgid "Application"
 msgstr ""
 
@@ -1566,39 +1566,39 @@ msgstr ""
 msgid "History"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Review"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Start Calculative Review"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Start Content Review"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html managed/SavedSearch_funding_application_processes.mgd.php managed/SavedSearch_funding_case_application_processes.mgd.php
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html managed/SavedSearch_funding_application_processes.mgd.php managed/SavedSearch_funding_case_application_processes.mgd.php
 msgid "Content Review"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "The aim intended by the funding can be achieved."
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html managed/SavedSearch_funding_application_processes.mgd.php managed/SavedSearch_funding_case_application_processes.mgd.php
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html managed/SavedSearch_funding_application_processes.mgd.php managed/SavedSearch_funding_case_application_processes.mgd.php
 msgid "Calculative Review"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "The calculation is correct."
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Change Review"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Reject %applicationProcessLabel"
 msgstr ""
 
@@ -1606,27 +1606,27 @@ msgstr ""
 msgid "Approve %applicationProcessLabel"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Approval is possible once the review was successful."
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingHiH/hihApplicationSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html ang/crmFundingHiH/hihApplicationSidebar.template.html
 msgid "Reset"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Last Internal Comment"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/application/history/activities/clearingCreate.template.html ang/crmFunding/application/history/activities/clearingReviewStatusChange.template.html ang/crmFunding/application/history/activities/clearingStatusChange.template.html ang/crmFunding/application/history/activities/comment.template.html ang/crmFunding/application/history/activities/create.template.html ang/crmFunding/application/history/activities/move.template.html ang/crmFunding/application/history/activities/reviewStatusChange.template.html ang/crmFunding/application/history/activities/snapshotCreation.template.html ang/crmFunding/application/history/activities/statusChange.template.html ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/application/history/activities/clearingCreate.template.html ang/crmFunding/application/history/activities/clearingReviewStatusChange.template.html ang/crmFunding/application/history/activities/clearingStatusChange.template.html ang/crmFunding/application/history/activities/comment.template.html ang/crmFunding/application/history/activities/create.template.html ang/crmFunding/application/history/activities/move.template.html ang/crmFunding/application/history/activities/reviewStatusChange.template.html ang/crmFunding/application/history/activities/snapshotCreation.template.html ang/crmFunding/application/history/activities/statusChange.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Date: %date"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/application/history/activities/comment.template.html ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/application/history/activities/comment.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "From: %name"
 msgstr ""
 
-#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/application/history/activities/comment.template.html ang/crmFunding/clearing/clearingSidebar.template.html
+#: ang/crmFunding/application/defaultApplicationSidebar.template.html ang/crmFunding/application/history/activities/comment.template.html ang/crmFunding/clearing/clearingSidebar.template.html ang/crmFundingDvv/dvvApplicationSidebar.template.html
 msgid "Text:"
 msgstr ""
 
