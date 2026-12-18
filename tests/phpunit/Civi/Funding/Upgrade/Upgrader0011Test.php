@@ -56,6 +56,20 @@ final class Upgrader0011Test extends AbstractFundingHeadlessTestCase {
     \Civi\Core\Transaction\Manager::singleton()->forceRollback();
 
     try {
+      OptionValue::create(FALSE)
+        ->setValues([
+          'option_group_id.name' => 'activity_type',
+          'label' => 'External Funding Application Task',
+          'name' => 'funding_application_task_external',
+        ])->execute();
+
+      OptionValue::create(FALSE)
+        ->setValues([
+          'option_group_id.name' => 'activity_type',
+          'label' => 'Internal Funding Application Task',
+          'name' => 'funding_application_task_internal',
+        ])->execute();
+
       CustomGroup::create(FALSE)
         ->setValues([
           'name' => 'funding_application_task',
@@ -78,20 +92,6 @@ final class Upgrader0011Test extends AbstractFundingHeadlessTestCase {
 
       \Civi\Core\Transaction\Manager::singleton()->inc();
       \Civi\Core\Transaction\Manager::singleton()->getFrame()->setRollbackOnly();
-
-      OptionValue::create(FALSE)
-        ->setValues([
-          'option_group_id.name' => 'activity_type',
-          'label' => 'External Funding Application Task',
-          'name' => 'funding_application_task_external',
-        ])->execute();
-
-      OptionValue::create(FALSE)
-        ->setValues([
-          'option_group_id.name' => 'activity_type',
-          'label' => 'Internal Funding Application Task',
-          'name' => 'funding_application_task_internal',
-        ])->execute();
 
       $this->setUserPermissions([Permissions::ACCESS_CIVICRM, Permissions::ADMINISTER_FUNDING]);
 
@@ -189,16 +189,16 @@ final class Upgrader0011Test extends AbstractFundingHeadlessTestCase {
         ->addWhere('name', '=', 'TestCaseType')
         ->execute();
 
-      OptionValue::delete(FALSE)
-        ->addWhere('name', 'IN', ['funding_application_task_external', 'funding_application_task_internal'])
-        ->addWhere('option_group_id.name', '=', 'activity_type')
-        ->execute();
-
       CustomField::delete(FALSE)
         ->addWhere('custom_group_id.name', '=', 'funding_application_task')
         ->execute();
       CustomGroup::delete(FALSE)
         ->addWhere('name', '=', 'funding_application_task')
+        ->execute();
+
+      OptionValue::delete(FALSE)
+        ->addWhere('name', 'IN', ['funding_application_task_external', 'funding_application_task_internal'])
+        ->addWhere('option_group_id.name', '=', 'activity_type')
         ->execute();
 
       // There needs to be an open transaction to prevent an error when the CiviCRM test listener tries to rollback a
