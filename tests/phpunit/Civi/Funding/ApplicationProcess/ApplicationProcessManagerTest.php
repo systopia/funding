@@ -30,6 +30,7 @@ use Civi\Funding\Entity\ActivityEntity;
 use Civi\Funding\Entity\ApplicationProcessEntityBundle;
 use Civi\Funding\Entity\FundingCaseBundle;
 use Civi\Funding\Entity\FundingCaseEntity;
+use Civi\Funding\EntityFactory\ApplicationProcessFactory;
 use Civi\Funding\EntityFactory\FundingCaseBundleFactory;
 use Civi\Funding\Event\ApplicationProcess\ApplicationProcessCreatedEvent;
 use Civi\Funding\Event\ApplicationProcess\ApplicationProcessPreCreateEvent;
@@ -63,6 +64,8 @@ final class ApplicationProcessManagerTest extends AbstractFundingHeadlessTestCas
 
   private MockObject&ApplicationProcessActivityManager $activityManagerMock;
 
+  private ApplicationProcessCreator&MockObject $applicationProcessCreatorMock;
+
   private ApplicationProcessManager $applicationProcessManager;
 
   private CiviEventDispatcherInterface&MockObject $eventDispatcherMock;
@@ -78,11 +81,13 @@ final class ApplicationProcessManagerTest extends AbstractFundingHeadlessTestCas
   protected function setUp(): void {
     parent::setUp();
     $this->activityManagerMock = $this->createMock(ApplicationProcessActivityManager::class);
+    $this->applicationProcessCreatorMock = $this->createMock(ApplicationProcessCreator::class);
     $this->eventDispatcherMock = $this->createMock(CiviEventDispatcherInterface::class);
     $this->fundingCaseManagerMock = $this->createMock(FundingCaseManager::class);
     $this->applicationProcessManager = new ApplicationProcessManager(
       $this->activityManagerMock,
       new Api4(),
+      $this->applicationProcessCreatorMock,
       $this->eventDispatcherMock,
       $this->fundingCaseManagerMock,
     );
@@ -101,20 +106,18 @@ final class ApplicationProcessManagerTest extends AbstractFundingHeadlessTestCas
   }
 
   public function testCreate(): void {
-    $fundingProgram = FundingProgramFixture::addFixture();
-    $fundingCaseType = FundingCaseTypeFixture::addFixture();
-    $fundingCase = $this->createFundingCase($fundingProgram->getId(), $fundingCaseType->getId());
+    $fundingCaseBundle = FundingCaseBundleFixture::create();
 
     $this->eventDispatcherMock->expects(static::exactly(2))->method('dispatch')
-      ->willReturnCallback(function (string $eventName, $event) use ($fundingCase, $fundingCaseType, $fundingProgram) {
+      ->willReturnCallback(function (string $eventName, $event) use ($fundingCaseBundle) {
         static $calls = 0;
         ++$calls;
         if (1 === $calls) {
           static::assertSame(ApplicationProcessPreCreateEvent::class, $eventName);
           static::assertInstanceOf(ApplicationProcessPreCreateEvent::class, $event);
-          static::assertSame($fundingCase, $event->getFundingCase());
-          static::assertSame($fundingCaseType, $event->getFundingCaseType());
-          static::assertSame($fundingProgram, $event->getFundingProgram());
+          static::assertSame($fundingCaseBundle->getFundingCase(), $event->getFundingCase());
+          static::assertSame($fundingCaseBundle->getFundingCaseType(), $event->getFundingCaseType());
+          static::assertSame($fundingCaseBundle->getFundingProgram(), $event->getFundingProgram());
 
           $event->getApplicationProcess()
             ->setIsInWork(TRUE)
@@ -124,43 +127,43 @@ final class ApplicationProcessManagerTest extends AbstractFundingHeadlessTestCas
         else {
           static::assertSame(ApplicationProcessCreatedEvent::class, $eventName);
           static::assertInstanceOf(ApplicationProcessCreatedEvent::class, $event);
-          static::assertSame($fundingCase, $event->getFundingCase());
-          static::assertSame($fundingCaseType, $event->getFundingCaseType());
-          static::assertSame($fundingProgram, $event->getFundingProgram());
+          static::assertSame($fundingCaseBundle->getFundingCase(), $event->getFundingCase());
+          static::assertSame($fundingCaseBundle->getFundingCaseType(), $event->getFundingCaseType());
+          static::assertSame($fundingCaseBundle->getFundingProgram(), $event->getFundingProgram());
         }
       });
 
     $validatedData = new ValidatedApplicationDataMock();
-    $applicationProcess = $this->applicationProcessManager->create(
-      $fundingCase, $fundingCaseType, $fundingProgram, 'test_status', $validatedData
+
+    $createdApplicationProcess = ApplicationProcessFactory::createApplicationProcess([
+      'id' => NULL,
+      'identifier' => 'test',
+      'funding_case_id' => $fundingCaseBundle->getFundingCase()->getId(),
+    ]);
+    $this->applicationProcessCreatorMock->method('create')
+      ->with($fundingCaseBundle, $validatedData)
+      ->willReturnCallback(function () use ($fundingCaseBundle, $createdApplicationProcess) {
+        return new ApplicationProcessEntityBundle(
+          $createdApplicationProcess,
+          $fundingCaseBundle->getFundingCase(),
+          $fundingCaseBundle->getFundingCaseType(),
+          $fundingCaseBundle->getFundingProgram()
+        );
+      });
+
+    $createdApplicationProcessValues = $createdApplicationProcess->toArray();
+    $applicationProcessBundle = $this->applicationProcessManager->create(
+      $fundingCaseBundle, $validatedData
     );
 
+    $applicationProcess = $applicationProcessBundle->getApplicationProcess();
     static::assertGreaterThan(0, $applicationProcess->getId());
     $applicationProcessValues = $applicationProcess->toArray();
     static::assertNotEmpty($applicationProcessValues['identifier']);
-    unset($applicationProcessValues['identifier']);
-    static::assertEquals([
-      'id' => $applicationProcess->getId(),
-      'funding_case_id' => $fundingCase->getId(),
-      'status' => 'test_status',
-      'title' => ValidatedApplicationDataMock::TITLE,
-      'short_description' => ValidatedApplicationDataMock::SHORT_DESCRIPTION,
-      'request_data' => ValidatedApplicationDataMock::APPLICATION_DATA,
-      'amount_requested' => ValidatedApplicationDataMock::AMOUNT_REQUESTED,
-      'amount_eligible' => 0.0,
-      'creation_date' => date('Y-m-d H:i:s'),
-      'modification_date' => date('Y-m-d H:i:s'),
-      'start_date' => ValidatedApplicationDataMock::START_DATE,
-      'end_date' => ValidatedApplicationDataMock::END_DATE,
-      'is_review_content' => NULL,
-      'reviewer_cont_contact_id' => NULL,
-      'is_review_calculative' => NULL,
-      'reviewer_calc_contact_id' => NULL,
-      'is_eligible' => NULL,
-      'is_in_work' => TRUE,
-      'is_rejected' => FALSE,
-      'is_withdrawn' => FALSE,
-    ], $applicationProcessValues);
+    static::assertEquals(
+      ['id' => $applicationProcess->getId()] + $createdApplicationProcessValues,
+      $applicationProcessValues
+    );
   }
 
   public function testDelete(): void {

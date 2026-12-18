@@ -22,8 +22,7 @@ namespace Civi\Funding\ApplicationProcess\Handler;
 use Civi\Funding\ApplicationProcess\ApplicationProcessManager;
 use Civi\Funding\ApplicationProcess\Command\ApplicationFormAddSubmitCommand;
 use Civi\Funding\ApplicationProcess\Command\ApplicationFormAddValidateCommand;
-use Civi\Funding\ApplicationProcess\StatusDeterminer\ApplicationProcessStatusDeterminerInterface;
-use Civi\Funding\EntityFactory\ApplicationProcessFactory;
+use Civi\Funding\EntityFactory\ApplicationProcessBundleFactory;
 use Civi\Funding\EntityFactory\FundingCaseBundleFactory;
 use Civi\Funding\Mock\ApplicationProcess\Form\Validation\ApplicationFormValidationResultFactory;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -37,31 +36,18 @@ use PHPUnit\Framework\TestCase;
  */
 final class ApplicationFormAddSubmitHandlerTest extends TestCase {
 
-  /**
-   * @var \Civi\Funding\ApplicationProcess\ApplicationProcessManager&\PHPUnit\Framework\MockObject\MockObject
-   */
-  private MockObject $applicationProcessManagerMock;
+  private ApplicationProcessManager&MockObject $applicationProcessManagerMock;
 
   private ApplicationFormAddSubmitHandler $handler;
 
-  /**
-   * @var \Civi\Funding\ApplicationProcess\StatusDeterminer\ApplicationProcessStatusDeterminerInterface&\PHPUnit\Framework\MockObject\MockObject
-   */
-  private MockObject $statusDeterminerMock;
-
-  /**
-   * @var \Civi\Funding\ApplicationProcess\Handler\ApplicationFormAddValidateHandlerInterface&\PHPUnit\Framework\MockObject\MockObject
-   */
-  private MockObject $validateHandlerMock;
+  private ApplicationFormAddValidateHandlerInterface&MockObject $validateHandlerMock;
 
   protected function setUp(): void {
     parent::setUp();
     $this->applicationProcessManagerMock = $this->createMock(ApplicationProcessManager::class);
-    $this->statusDeterminerMock = $this->createMock(ApplicationProcessStatusDeterminerInterface::class);
     $this->validateHandlerMock = $this->createMock(ApplicationFormAddValidateHandlerInterface::class);
     $this->handler = new ApplicationFormAddSubmitHandler(
       $this->applicationProcessManagerMock,
-      $this->statusDeterminerMock,
       $this->validateHandlerMock
     );
   }
@@ -74,26 +60,18 @@ final class ApplicationFormAddSubmitHandlerTest extends TestCase {
       $command->getFundingCaseBundle(), $command->getData()
     ))->willReturn($validationResult);
 
-    $this->statusDeterminerMock->expects(static::once())->method('getInitialStatus')
-      ->with(ApplicationFormValidationResultFactory::ACTION)
-      ->willReturn('test_status');
-
-    $applicationProcess = ApplicationProcessFactory::createApplicationProcess();
+    $applicationProcessBundle = ApplicationProcessBundleFactory::create();
     $this->applicationProcessManagerMock->expects(static::once())->method('create')
       ->with(
-        $command->getFundingCase(),
-        $command->getFundingCaseType(),
-        $command->getFundingProgram(),
-        'test_status',
+        $command->getFundingCaseBundle(),
         $validationResult->getValidatedData()
-      )->willReturn($applicationProcess);
+      )->willReturn($applicationProcessBundle);
 
     $result = $this->handler->handle($command);
 
     static::assertTrue($result->isSuccess());
     static::assertSame($validationResult, $result->getValidationResult());
-    static::assertNotNull($result->getApplicationProcessBundle());
-    static::assertSame($applicationProcess, $result->getApplicationProcessBundle()->getApplicationProcess());
+    static::assertSame($applicationProcessBundle, $result->getApplicationProcessBundle());
   }
 
   public function testHandleInvalid(): void {

@@ -269,9 +269,7 @@ final class FundingCaseTypeServiceLocatorPass implements CompilerPassInterface {
           $container,
           $fundingCaseType,
           ApplicationFormNewSubmitHandler::class,
-          [
-            '$statusDeterminer' => $applicationStatusDeterminerServices[$fundingCaseType],
-          ],
+          [],
           [ApplicationFormNewSubmitEventDecorator::class => []],
         );
       }
@@ -296,9 +294,7 @@ final class FundingCaseTypeServiceLocatorPass implements CompilerPassInterface {
           $container,
           $fundingCaseType,
           ApplicationFormAddSubmitHandler::class,
-          [
-            '$statusDeterminer' => $applicationStatusDeterminerServices[$fundingCaseType],
-          ],
+          [],
           [ApplicationFormAddSubmitEventDecorator::class => []],
         );
 

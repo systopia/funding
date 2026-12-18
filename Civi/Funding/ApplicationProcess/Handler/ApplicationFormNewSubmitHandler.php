@@ -24,37 +24,19 @@ use Civi\Funding\ApplicationProcess\Command\ApplicationFormNewSubmitCommand;
 use Civi\Funding\ApplicationProcess\Command\ApplicationFormNewSubmitResult;
 use Civi\Funding\ApplicationProcess\Command\ApplicationFormNewValidateCommand;
 use Civi\Funding\ApplicationProcess\Form\Validation\ApplicationFormValidationResult;
-use Civi\Funding\ApplicationProcess\StatusDeterminer\ApplicationProcessStatusDeterminerInterface;
-use Civi\Funding\Entity\ApplicationProcessEntityBundle;
+use Civi\Funding\Entity\FundingCaseBundle;
 use Civi\Funding\FundingCase\FundingCaseManager;
 use Civi\RemoteTools\RequestContext\RequestContextInterface;
 use Webmozart\Assert\Assert;
 
 final class ApplicationFormNewSubmitHandler implements ApplicationFormNewSubmitHandlerInterface {
 
-  private ApplicationProcessManager $applicationProcessManager;
-
-  private FundingCaseManager $fundingCaseManager;
-
-  private RequestContextInterface $requestContext;
-
-  private ApplicationProcessStatusDeterminerInterface $statusDeterminer;
-
-  private ApplicationFormNewValidateHandlerInterface $validateHandler;
-
   public function __construct(
-    ApplicationProcessManager $applicationProcessManager,
-    FundingCaseManager $fundingCaseManager,
-    RequestContextInterface $requestContext,
-    ApplicationProcessStatusDeterminerInterface $statusDeterminer,
-    ApplicationFormNewValidateHandlerInterface $validateHandler
-  ) {
-    $this->applicationProcessManager = $applicationProcessManager;
-    $this->fundingCaseManager = $fundingCaseManager;
-    $this->requestContext = $requestContext;
-    $this->statusDeterminer = $statusDeterminer;
-    $this->validateHandler = $validateHandler;
-  }
+    private readonly ApplicationProcessManager $applicationProcessManager,
+    private readonly FundingCaseManager $fundingCaseManager,
+    private readonly RequestContextInterface $requestContext,
+    private readonly ApplicationFormNewValidateHandlerInterface $validateHandler
+  ) {}
 
   /**
    * @throws \CRM_Core_Exception
@@ -96,18 +78,9 @@ final class ApplicationFormNewSubmitHandler implements ApplicationFormNewSubmitH
       ]
     );
 
-    $applicationProcess = $this->applicationProcessManager->create(
-      $fundingCase,
-      $command->getFundingCaseType(),
-      $command->getFundingProgram(),
-      $this->statusDeterminer->getInitialStatus($validatedData->getAction()),
-      $validatedData,
-    );
-    $applicationProcessBundle = new ApplicationProcessEntityBundle(
-      $applicationProcess,
-      $fundingCase,
-      $command->getFundingCaseType(),
-      $command->getFundingProgram(),
+    $applicationProcessBundle = $this->applicationProcessManager->create(
+      new FundingCaseBundle($fundingCase, $command->getFundingCaseType(), $command->getFundingProgram()),
+      $validatedData
     );
 
     return ApplicationFormNewSubmitResult::createSuccess(
