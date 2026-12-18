@@ -82,7 +82,44 @@ A funding case can be approved in the funding case view, which can be accessed v
 
 ## Drawdown Phase
 
-Once a funding case has been approved, applicants can request money by creating drawdowns. Reviewers will find the drawdowns in the funding case view, where they can also approve or reject the pay-out. They can download a payment order document (based on the template configured for the funding case type) for their accounting. 
+Once a funding case has been approved, applicants can request money by creating drawdowns.
+
+### Lists of Drawdowns
+
+The drawdowns of a funding case are listed in the funding case view. All drawdowns of all funding cases that you have access to are listed at **Funding > Drawdowns**. Both lists provide the actions **Accept**, **Reject**, and **Download Document**.
+
+Depending on the funding case type, a task is created for every new drawdown, see [List of Tasks](#list-of-tasks).
+
+### Accept or Reject a Drawdown
+
+A drawdown has one of the statuses *New* or *Accepted*.
+
+* **Accept** sets the status to *Accepted* and creates the payment instruction. If the amount of the drawdown is negative, a payback claim is created instead. The document can be downloaded with the action **Download Document**. The templates are configured per funding case type, see [Manage Document Templates](../administration/funding-programs.md#manage-document-templates).
+* **Reject** deletes the drawdown.
+
+!!! warning
+    There is no status *Rejected*. A rejected drawdown is deleted and no longer visible in any list.
+
+These actions require the permission **Review: drawdown**, see [Initial Funding Case Permissions](../administration/user-permissions.md#initial-funding-case-permissions).
+
+### Create a Drawdown as Reviewer
+
+Reviewers with the permission **Review: drawdown create** can create drawdowns themselves:
+
+1. Go to **Funding > Funding Cases** and select one or more funding cases.
+2. Choose the action **Create drawdown**.
+3. Enter the amount either as percentage of the amount approved or as exact amount.
+
+If the amount exceeds the amount that is still available, it is reduced accordingly. The drawdown is created with the status *New* and has to be accepted like any other drawdown.
+
+### Limits
+
+* The sum of all drawdowns of a funding case cannot exceed the amount approved. Drawdowns with the status *New* count as well.
+* When the clearing of a funding case is finished, no further drawdowns can be created, except the final drawdown, which requires the permission **Review: finish case**.
+
+### Drawdown Controlling
+
+**Funding > Drawdown Controlling** shows an overview per recipient and funding program: the amount approved, the sum of all drawdowns, of the accepted drawdowns, and of the open drawdowns, as well as the withdrawable funds. The withdrawable funds are the amount approved minus the accepted drawdowns.
 
 ## Clearing Process
 
