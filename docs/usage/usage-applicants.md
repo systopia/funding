@@ -88,6 +88,16 @@ Drawdowns can be created until the clearing of the funding case is finished.
 
 Depending on the funding case type, applicants get the task *Create Drawdown* after the approval. The task is completed automatically as soon as no amount is available anymore.
 
+### Requests to Change the Amount Approved
+
+If more or less money is needed than approved, applicants can request a change of the amount approved. In the list of transfer contracts there are two actions for this: **Create higher/lesser amount request** and **Show higher/lesser amount requests**.
+
+The form shows the current amount approved. Enter the **new total amount** you request, not the difference, and optionally a comment. The request is then decided by the reviewers. If it is approved, a new transfer contract is created.
+
+The list of requests shows the amount requested, the amount approved, the status, and the dates of the request and of the decision.
+
+Requests can only be created for approved funding cases and require the corresponding [permission](../administration/user-permissions.md#applicant-permissions).
+
 ## Clearing Process
 
 Once an application has been approved by the reviewers, applicants can start recording expenses and other information about their project. If they find their report is complete, they can submit it for review. 

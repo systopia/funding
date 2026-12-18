@@ -117,9 +117,36 @@ If the amount exceeds the amount that is still available, it is reduced accordin
 * The sum of all drawdowns of a funding case cannot exceed the amount approved. Drawdowns with the status *New* count as well.
 * When the clearing of a funding case is finished, no further drawdowns can be created, except the final drawdown, which requires the permission **Review: finish case**.
 
+### Requests to Change the Amount Approved
+
+After the approval, applicants can request a higher or lower amount approved for a funding case. In CiviCRM these requests are called *Funding Amount Approved Change Requests*, in the portal *Higher/Lesser Amount Requests*.
+
+The requests are listed at **Funding > Funding Amount Approved Change Requests** and in the funding case view. The list shows the funding case, the funding program, the recipient, the amount requested, the amount approved, the comment of the applicant, and the status.
+
+Requests with the status *New* can be decided with these actions, also for several requests at once:
+
+* **Approve**: The amount requested becomes the new amount approved of the funding case. Status *Approved*.
+* **Approve with change**: Enter a different amount approved (greater than 0). Status *Approved partial*.
+* **Reject**: The amount approved remains unchanged. Status *Rejected*.
+
+When a request is approved, the amount approved of the funding case is updated and the transfer contract is created again.
+
+Deciding on requests requires the permission **Review: application content** or **Review: application calculative**, and the funding case must be approved.
+
 ### Drawdown Controlling
 
 **Funding > Drawdown Controlling** shows an overview per recipient and funding program: the amount approved, the sum of all drawdowns, of the accepted drawdowns, and of the open drawdowns, as well as the withdrawable funds. The withdrawable funds are the amount approved minus the accepted drawdowns.
+
+### Funding Program Controlling
+
+**Funding > Funding Program Controlling** shows an overview per funding program:
+
+* the budget,
+* the amount eligible, i.e. the sum of the amounts requested of eligible applications,
+* the amount approved,
+* the amount available, i.e. the budget minus the amount approved,
+* the sum of the accepted drawdowns,
+* the amounts cleared and admitted in the clearing.
 
 ## Clearing Process
 
