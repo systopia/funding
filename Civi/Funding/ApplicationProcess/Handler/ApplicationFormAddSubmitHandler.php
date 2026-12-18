@@ -24,26 +24,13 @@ use Civi\Funding\ApplicationProcess\Command\ApplicationFormAddSubmitCommand;
 use Civi\Funding\ApplicationProcess\Command\ApplicationFormAddSubmitResult;
 use Civi\Funding\ApplicationProcess\Command\ApplicationFormAddValidateCommand;
 use Civi\Funding\ApplicationProcess\Form\Validation\ApplicationFormValidationResult;
-use Civi\Funding\ApplicationProcess\StatusDeterminer\ApplicationProcessStatusDeterminerInterface;
-use Civi\Funding\Entity\ApplicationProcessEntityBundle;
 
 final class ApplicationFormAddSubmitHandler implements ApplicationFormAddSubmitHandlerInterface {
 
-  private ApplicationProcessManager $applicationProcessManager;
-
-  private ApplicationProcessStatusDeterminerInterface $statusDeterminer;
-
-  private ApplicationFormAddValidateHandlerInterface $validateHandler;
-
   public function __construct(
-    ApplicationProcessManager $applicationProcessManager,
-    ApplicationProcessStatusDeterminerInterface $statusDeterminer,
-    ApplicationFormAddValidateHandlerInterface $validateHandler
-  ) {
-    $this->applicationProcessManager = $applicationProcessManager;
-    $this->statusDeterminer = $statusDeterminer;
-    $this->validateHandler = $validateHandler;
-  }
+    private readonly ApplicationProcessManager $applicationProcessManager,
+    private readonly ApplicationFormAddValidateHandlerInterface $validateHandler
+  ) {}
 
   /**
    * @throws \CRM_Core_Exception
@@ -68,20 +55,9 @@ final class ApplicationFormAddSubmitHandler implements ApplicationFormAddSubmitH
     ApplicationFormAddSubmitCommand $command,
     ApplicationFormValidationResult $validationResult
   ): ApplicationFormAddSubmitResult {
-    $validatedData = $validationResult->getValidatedData();
-
-    $applicationProcess = $this->applicationProcessManager->create(
-      $command->getFundingCase(),
-      $command->getFundingCaseType(),
-      $command->getFundingProgram(),
-      $this->statusDeterminer->getInitialStatus($validatedData->getAction()),
-      $validatedData,
-    );
-    $applicationProcessBundle = new ApplicationProcessEntityBundle(
-      $applicationProcess,
-      $command->getFundingCase(),
-      $command->getFundingCaseType(),
-      $command->getFundingProgram(),
+    $applicationProcessBundle = $this->applicationProcessManager->create(
+      $command->getFundingCaseBundle(),
+      $validationResult->getValidatedData()
     );
 
     return ApplicationFormAddSubmitResult::createSuccess(

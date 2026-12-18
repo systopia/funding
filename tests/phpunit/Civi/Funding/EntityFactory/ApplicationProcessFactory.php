@@ -24,6 +24,7 @@ use Civi\Funding\Entity\ApplicationProcessEntity;
 /**
  * @phpstan-type applicationProcessValuesT array{
  *   id?: int|null,
+ *   identifier?: string,
  *   funding_case_id?: int,
  *   status?: string,
  *   creation_date?: string,
@@ -61,6 +62,7 @@ final class ApplicationProcessFactory {
    * @phpstan-param applicationProcessValuesT $values
    */
   public static function createApplicationProcess(array $values = []): ApplicationProcessEntity {
+    $identifier = $values['identifier'] ?? NULL;
     $values += [
       'id' => self::DEFAULT_ID,
       'identifier' => 'app2',
@@ -94,7 +96,9 @@ final class ApplicationProcessFactory {
     ];
     if (NULL === $values['id']) {
       unset($values['id']);
-      $values['identifier'] = '';
+      if (NULL === $identifier) {
+        $values['identifier'] = '';
+      }
     }
 
     return ApplicationProcessEntity::fromArray($values);

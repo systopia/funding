@@ -22,14 +22,13 @@ namespace Civi\Funding\ApplicationProcess\Handler;
 use Civi\Funding\ApplicationProcess\ApplicationProcessManager;
 use Civi\Funding\ApplicationProcess\Command\ApplicationFormNewSubmitCommand;
 use Civi\Funding\ApplicationProcess\Command\ApplicationFormNewValidateCommand;
-use Civi\Funding\ApplicationProcess\StatusDeterminer\ApplicationProcessStatusDeterminerInterface;
-use Civi\Funding\EntityFactory\ApplicationProcessFactory;
+use Civi\Funding\Entity\FundingCaseBundle;
+use Civi\Funding\EntityFactory\ApplicationProcessBundleFactory;
 use Civi\Funding\EntityFactory\FundingCaseFactory;
 use Civi\Funding\EntityFactory\FundingCaseTypeFactory;
 use Civi\Funding\EntityFactory\FundingProgramFactory;
 use Civi\Funding\FundingCase\FundingCaseManager;
 use Civi\Funding\Mock\ApplicationProcess\Form\Validation\ApplicationFormValidationResultFactory;
-use Civi\Funding\Mock\Form\ValidatedApplicationDataMock;
 use Civi\Funding\Mock\RequestContext\TestRequestContext;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -50,8 +49,6 @@ final class ApplicationFormNewSubmitHandlerTest extends TestCase {
 
   private TestRequestContext $requestContext;
 
-  private ApplicationProcessStatusDeterminerInterface&MockObject $statusDeterminerMock;
-
   private ApplicationFormNewValidateHandlerInterface&MockObject $validateHandlerMock;
 
   protected function setUp(): void {
@@ -59,13 +56,11 @@ final class ApplicationFormNewSubmitHandlerTest extends TestCase {
     $this->applicationProcessManagerMock = $this->createMock(ApplicationProcessManager::class);
     $this->fundingCaseManagerMock = $this->createMock(FundingCaseManager::class);
     $this->requestContext = TestRequestContext::newRemote(111);
-    $this->statusDeterminerMock = $this->createMock(ApplicationProcessStatusDeterminerInterface::class);
     $this->validateHandlerMock = $this->createMock(ApplicationFormNewValidateHandlerInterface::class);
     $this->handler = new ApplicationFormNewSubmitHandler(
       $this->applicationProcessManagerMock,
       $this->fundingCaseManagerMock,
       $this->requestContext,
-      $this->statusDeterminerMock,
       $this->validateHandlerMock
     );
   }
@@ -80,10 +75,6 @@ final class ApplicationFormNewSubmitHandlerTest extends TestCase {
       $command->getData()
     ))->willReturn($validationResult);
 
-    $this->statusDeterminerMock->expects(static::once())->method('getInitialStatus')
-      ->with(ValidatedApplicationDataMock::ACTION)
-      ->willReturn('test_status');
-
     $fundingCase = FundingCaseFactory::createFundingCase();
     $this->fundingCaseManagerMock->expects(static::once())->method('getOrCreate')
       ->with(['addable_status'], $this->requestContext->getContactId(), [
@@ -92,22 +83,18 @@ final class ApplicationFormNewSubmitHandlerTest extends TestCase {
         'recipient_contact_id' => ApplicationFormValidationResultFactory::RECIPIENT_CONTACT_ID,
       ])->willReturn($fundingCase);
 
-    $applicationProcess = ApplicationProcessFactory::createApplicationProcess();
+    $applicationProcessBundle = ApplicationProcessBundleFactory::create();
     $this->applicationProcessManagerMock->expects(static::once())->method('create')
       ->with(
-        $fundingCase,
-        $command->getFundingCaseType(),
-        $command->getFundingProgram(),
-        'test_status',
+        new FundingCaseBundle($fundingCase, $command->getFundingCaseType(), $command->getFundingProgram()),
         $validationResult->getValidatedData()
-      )->willReturn($applicationProcess);
+      )->willReturn($applicationProcessBundle);
 
     $result = $this->handler->handle($command);
 
     static::assertTrue($result->isSuccess());
     static::assertSame($validationResult, $result->getValidationResult());
-    static::assertNotNull($result->getApplicationProcessBundle());
-    static::assertSame($applicationProcess, $result->getApplicationProcessBundle()->getApplicationProcess());
+    static::assertSame($applicationProcessBundle, $result->getApplicationProcessBundle());
   }
 
   public function testHandleInvalid(): void {

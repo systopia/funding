@@ -30,6 +30,7 @@ use Civi\Funding\ApplicationProcess\ApplicationIdentifierGeneratorCollector;
 use Civi\Funding\ApplicationProcess\ApplicationIdentifierGeneratorInterface;
 use Civi\Funding\ApplicationProcess\ApplicationProcessActivityManager;
 use Civi\Funding\ApplicationProcess\ApplicationProcessBundleLoader;
+use Civi\Funding\ApplicationProcess\ApplicationProcessCreator;
 use Civi\Funding\ApplicationProcess\ApplicationProcessManager;
 use Civi\Funding\ApplicationProcess\ApplicationResourcesItemManager;
 use Civi\Funding\ApplicationProcess\ApplicationSnapshotManager;
@@ -147,6 +148,7 @@ $container->addCompilerPass(
     ->setPublic(TRUE)
 );
 
+$container->autowire(ApplicationProcessCreator::class);
 $container->autowire(ApplicationProcessManager::class)
   // Used in API actions.
   ->setPublic(TRUE);

@@ -26,9 +26,7 @@ use Civi\Funding\ActivityTypeNames;
 use Civi\Funding\Entity\ApplicationProcessEntity;
 use Civi\Funding\Entity\ApplicationProcessEntityBundle;
 use Civi\Funding\Entity\FullApplicationProcessStatus;
-use Civi\Funding\Entity\FundingCaseEntity;
-use Civi\Funding\Entity\FundingCaseTypeEntity;
-use Civi\Funding\Entity\FundingProgramEntity;
+use Civi\Funding\Entity\FundingCaseBundle;
 use Civi\Funding\Event\ApplicationProcess\ApplicationProcessCreatedEvent;
 use Civi\Funding\Event\ApplicationProcess\ApplicationProcessDeletedEvent;
 use Civi\Funding\Event\ApplicationProcess\ApplicationProcessPreCreateEvent;
@@ -37,8 +35,6 @@ use Civi\Funding\Event\ApplicationProcess\ApplicationProcessPreUpdateEvent;
 use Civi\Funding\Event\ApplicationProcess\ApplicationProcessUpdatedEvent;
 use Civi\Funding\Form\Application\ValidatedApplicationDataInterface;
 use Civi\Funding\FundingCase\FundingCaseManager;
-use Civi\Funding\Util\DateTimeUtil;
-use Civi\Funding\Util\Uuid;
 use Civi\RemoteTools\Api4\Api4Interface;
 use Civi\RemoteTools\Api4\Query\Comparison;
 use Civi\RemoteTools\Api4\Query\ConditionInterface;
@@ -46,25 +42,13 @@ use Webmozart\Assert\Assert;
 
 class ApplicationProcessManager {
 
-  private ApplicationProcessActivityManager $activityManager;
-
-  private Api4Interface $api4;
-
-  private CiviEventDispatcherInterface $eventDispatcher;
-
-  private FundingCaseManager $fundingCaseManager;
-
   public function __construct(
-    ApplicationProcessActivityManager $activityManager,
-    Api4Interface $api4,
-    CiviEventDispatcherInterface $eventDispatcher,
-    FundingCaseManager $fundingCaseManager
-  ) {
-    $this->activityManager = $activityManager;
-    $this->api4 = $api4;
-    $this->eventDispatcher = $eventDispatcher;
-    $this->fundingCaseManager = $fundingCaseManager;
-  }
+    private readonly ApplicationProcessActivityManager $activityManager,
+    private readonly Api4Interface $api4,
+    private readonly ApplicationProcessCreator $applicationProcessCreator,
+    private readonly CiviEventDispatcherInterface $eventDispatcher,
+    private readonly FundingCaseManager $fundingCaseManager
+  ) {}
 
   /**
    * @throws \CRM_Core_Exception
@@ -92,58 +76,28 @@ class ApplicationProcessManager {
    * @throws \CRM_Core_Exception
    */
   public function create(
-    FundingCaseEntity $fundingCase,
-    FundingCaseTypeEntity $fundingCaseType,
-    FundingProgramEntity $fundingProgram,
-    string $status,
+    FundingCaseBundle $fundingCaseBundle,
     ValidatedApplicationDataInterface $data
-  ): ApplicationProcessEntity {
-    /** @var string $now */
-    // @phpstan-ignore varTag.type
-    $now = date('Y-m-d H:i:s');
-    // @phpstan-ignore-next-line Because of possible extra values through mapped data.
-    $applicationProcess = ApplicationProcessEntity::fromArray([
-      // Initialize with random UUID
-      'identifier' => Uuid::generateRandom(),
-      'funding_case_id' => $fundingCase->getId(),
-      'status' => $status,
-      'title' => $data->getTitle(),
-      'short_description' => $data->getShortDescription(),
-      'request_data' => $data->getApplicationData(),
-      'amount_requested' => $data->getAmountRequested(),
-      'amount_eligible' => 0.0,
-      'creation_date' => $now,
-      'modification_date' => $now,
-      'start_date' => DateTimeUtil::toDateTimeStrOrNull($data->getStartDate()),
-      'end_date' => DateTimeUtil::toDateTimeStrOrNull($data->getEndDate()),
-      'is_review_content' => NULL,
-      'reviewer_cont_contact_id' => NULL,
-      'is_review_calculative' => NULL,
-      'reviewer_calc_contact_id' => NULL,
-      'is_eligible' => NULL,
-    ] + $data->getMappedData());
-
-    $event = new ApplicationProcessPreCreateEvent(
-      new ApplicationProcessEntityBundle($applicationProcess, $fundingCase, $fundingCaseType, $fundingProgram)
-    );
+  ): ApplicationProcessEntityBundle {
+    $applicationProcessBundle = $this->applicationProcessCreator->create($fundingCaseBundle, $data);
+    $event = new ApplicationProcessPreCreateEvent($applicationProcessBundle);
     $this->eventDispatcher->dispatch(ApplicationProcessPreCreateEvent::class, $event);
 
+    $applicationProcess = $applicationProcessBundle->getApplicationProcess();
     $action = FundingApplicationProcess::create(FALSE)
       ->setValues($applicationProcess->toArray());
 
-    $applicationProcess = ApplicationProcessEntity::singleFromApiResult($this->api4->executeAction($action))
-      ->reformatDates();
-    $applicationProcessBundle = new ApplicationProcessEntityBundle(
-      $applicationProcess,
-      $fundingCase,
-      $fundingCaseType,
-      $fundingProgram
-    );
+    $persistedValues = $this->api4->executeAction($action)->single();
+    unset($persistedValues['custom']);
+    unset($persistedValues['check_permissions']);
+    // Append $applicationProcess->toArray() to keep custom values.
+    $applicationProcess->setValues($persistedValues + $applicationProcess->toArray());
+    $applicationProcess->reformatDates();
 
     $event = new ApplicationProcessCreatedEvent($applicationProcessBundle);
     $this->eventDispatcher->dispatch(ApplicationProcessCreatedEvent::class, $event);
 
-    return $applicationProcess;
+    return $applicationProcessBundle;
   }
 
   /**
