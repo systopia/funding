@@ -61,7 +61,7 @@ The following permissions exist:
 * **Application: apply** allows contacts to create a new application and apply it in one step.
 * **View** specifies which funding programs are visible in the CiviCRM funding program list.
 
-The permissions **Application: create** and **Application: apply** are granted to applicants. The **View** permission is typically given to reviewers and funding admins.
+The permissions **Application: create** and **Application: apply** are granted to applicants. They only take effect in the portal. The **View** permission is typically given to reviewers and funding admins. It only takes effect in CiviCRM.
 
 Some Drupal roles automatically imply funding program permissions. Users with the permission **CiviCRM: administer Funding Program Manager** (or **CiviCRM: administer CiviCRM**) implicitly have the **View** permission.
 
@@ -75,21 +75,46 @@ A configuration could look like this:
 
 Additional to the permissions that are set for a whole funding program, there exist permissions that are on the level of a funding case and can be different between cases. Funding cases are created automatically during the application process and there might be many cases for one funding program. This requires a default set of permissions that are automatically assigned during the creation of a new funding case. These initial permissions can be configured with the action **Edit initial funding case permissions** of a funding program. To alter the permissions for a specific funding case, go to **Funding > Funding Cases**, find the funding case in the list and choose the action **Edit permissions** for this case.
 
-The following permissions exist for reviewers:
+There are two groups of funding case permissions:
 
-* Review: content
-* Review: calculative
-* Review: drawdown
+* **Applicant permissions** start with `application_`, `drawdown_`, `clearing_`, `contract_`, or `amountApprovedChangeRequest_`. They only take effect in the portal.
+* **Reviewer permissions** start with `review_`. They only take effect in CiviCRM.
 
-The following permissions exist for applicants:
+!!! warning
+    A contact who has an applicant permission for a funding case cannot access this funding case in CiviCRM, even if the contact has reviewer permissions as well. Users with the permission **CiviCRM: administer Funding Program Manager** can still view the funding case, but cannot change it. Do not assign applicant permissions to reviewers.
 
-* Application: create
-* Application: view
-* Application: modify
-* Application: apply
-* Application: withdraw
-* Application: request rework
-* Drawdown: create
+#### Reviewer Permissions
+
+All reviewer permissions allow setting the notification contacts of a funding case.
+
+| Permission | Key | Allows |
+|---|---|---|
+| Review: application content | `review_content` | Content review of applications. Approve the funding case. After the approval: update the amount approved, recreate the transfer contract, and decide on requests to change the amount approved. |
+| Review: application calculative | `review_calculative` | Calculative review of applications. Otherwise the same as **Review: application content**. |
+| Review: drawdown | `review_drawdown` | Accept or reject drawdowns. |
+| Review: drawdown create | `review_drawdown_create` | Create drawdowns in CiviCRM. |
+| Review: finish case | `review_case_finish` | Reject the funding case while it is open. Finish the clearing. Create, accept, or reject the final drawdown and payback claims (drawdowns with a negative amount). |
+| Review: clearing content | `review_clearing_content` | Content review of the clearing: reject it or request changes. |
+| Review: clearing calculative | `review_clearing_calculative` | Calculative review of the clearing: enter the admitted amounts, reject it, or request changes. |
+| Review: clearing amend | `review_clearing_amend` | Change the content of the clearing during the review, not only the admitted amounts. |
+
+#### Applicant Permissions
+
+In which status an application can be changed, applied, or withdrawn depends on the [funding case type](../usage/usage.md#framework-and-funding-case-types).
+
+| Permission | Key | Allows |
+|---|---|---|
+| Application: create | `application_create` | Add further applications to the funding case, e.g. courses to a combined application. |
+| Application: view | `application_view` | Read access to the applications.<!-- TODO: Check if this permission has any further effect; it is not checked explicitly in the code. --> |
+| Application: modify | `application_modify` | Change applications. |
+| Application: apply | `application_apply` | Apply applications. |
+| Application: withdraw | `application_withdraw` | Withdraw applications. |
+| Application: request rework | `application_request_rework` | Request a rework of an application after it has been reviewed. |
+| Drawdown: create | `drawdown_create` | Create drawdowns. Negative amounts are not possible. |
+| Contract: view | `contract_view` | Download the transfer contract. |
+| Clearing: modify | `clearing_modify` | Change the clearing. |
+| Clearing: apply | `clearing_apply` | Change and apply the clearing. |
+| Amount approved change request: create | `amountApprovedChangeRequest_create` | Request a change of the amount approved after the approval. |
 
 As before, permissions can be assigned to specific contacts, contact types or contacts that have a relationship to a specific contact or contact type. In the last case, you need to specify the relationship type.
 

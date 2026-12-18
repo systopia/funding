@@ -63,21 +63,40 @@ Download transfer contracts and manage drawdowns** leads to a list of approved f
 
 ![](../img/drupal_transfercontract_list.png)
 
+For every funding case, the list shows the funding program, the amount approved, the amount available, the amount paid out (the sum of the accepted drawdowns), and the amounts cleared and admitted in the clearing. Which actions are available depends on your [permissions](../administration/user-permissions.md#applicant-permissions).
+
 ### Transfer Contracts
 
 A transfer contract is signed between the giving organization and the recipient. The document is available for **Download** by the applicants. A corresponding template is configured by the giving organization.
 
 ### Drawdowns
 
-There are two actions available: **Create drawdown** and **Show drawdowns**. It is possible to create multiple drawdowns, which allow the distribution of the available amount in several parts.
+There are two actions available: **Create drawdown** and **Show drawdowns**. It is possible to create multiple drawdowns, which allow the distribution of the amount approved in several parts.
 
-The creation of a drawdown is a very simple webform:
+**Create drawdown** opens a form with a single field for the amount. The amount that is still available is shown next to it and cannot be exceeded. The available amount is the amount approved minus all drawdowns, including the drawdowns that have not been accepted yet. After submitting the form, the drawdown has the status *New* and waits for the review.
 
 ![](../img/drupal_drawdown_create.png)
 
-The action **show drawdown** leads to a list such as this:
+Drawdowns can be created until the clearing of the funding case is finished.
+
+**Show drawdowns** lists the drawdowns of the funding case with their creation date, amount, status, and acceptance date. If the giving organization has configured a corresponding template, a confirmation can be downloaded for every drawdown with **Download submit confirmation**.
 
 ![](../img/drupal_drawdown_show.png)
+
+!!! note
+    If a drawdown is rejected, it is deleted and no longer shown in the list.
+
+Depending on the funding case type, applicants get the task *Create Drawdown* after the approval. The task is completed automatically as soon as no amount is available anymore.
+
+### Requests to Change the Amount Approved
+
+If more or less money is needed than approved, applicants can request a change of the amount approved. In the list of transfer contracts there are two actions for this: **Create higher/lesser amount request** and **Show higher/lesser amount requests**.
+
+The form shows the current amount approved. Enter the **new total amount** you request, not the difference, and optionally a comment. The request is then decided by the reviewers. If it is approved, a new transfer contract is created.
+
+The list of requests shows the amount requested, the amount approved, the status, and the dates of the request and of the decision.
+
+Requests can only be created for approved funding cases and require the corresponding [permission](../administration/user-permissions.md#applicant-permissions).
 
 ## Clearing Process
 
